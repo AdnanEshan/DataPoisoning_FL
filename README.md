@@ -1,85 +1,19 @@
-# Data Poisoning Attacks Against Federated Learning Systems
+# Federated Learning with Data Poisoning Analysis
 
-Code for the ESORICS 2020 paper: Data Poisoning Attacks Against Federated Learning Systems
+**Forked from**: [git-disl/DataPoisoning_FL](https://github.com/git-disl/DataPoisoning_FL)
 
-## Installation
+## My Contribution
 
-1) Create a virtualenv (Python 3.7)
-2) Install dependencies inside of virtualenv (```pip install -r requirements.pip```)
-3) If you are planning on using the defense, you will need to install ```matplotlib```. This is not required for running experiments, and is not included in the requirements file
+This fork extends the original federated learning security framework by implementing a **randomized data poisoning attack**. My specific contributions include:
 
-## Instructions for execution
+- **Implemented label-flipping attack** in `label_flipping_attack.py`
+- **Added the `replace_1_with_9_30percent` function** that randomly flips labels from '1' to '9' with 30% probability
+- **Tested adversarial impact** on model performance in federated learning environments
 
-Using this repository, you can replicate all results presented at ESORICS. We outline the steps required to execute different experiments below.
+## Project Context
 
-### Setup
+This work was part of my research into adversarial robustness of distributed AI systems, exploring how randomized poisoning strategies can degrade federated learning model performance.
 
-Before you can run any experiments, you must complete some setup:
+## Original Work
 
-1) ```python3 generate_data_distribution.py``` This downloads the datasets, as well as generates a static distribution of the training and test data to provide consistency in experiments.
-2) ```python3 generate_default_models.py``` This generates an instance of all of the models used in the paper, and saves them to disk.
-
-### General Information
-
-Some pointers & general information:
-- Most hyperparameters can be set in the ```federated_learning/arguments.py``` file
-- Most specific experiment settings are located in the respective experiment files (see the following sections)
-
-### Experiments - Label Flipping Attack Feasibility
-
-Running an attack: ```python3 label_flipping_attack.py```
-
-### Experiments - Attack Timing in Label Flipping Attacks
-
-Running an attack: ```python3 attack_timing.py```
-
-### Experiments - Malicious Participant Availability
-
-Running an attack: ```python3 malicious_participant_availability.py```
-
-### Experiments - Defending Against Label Flipping Attacks
-
-Running the defense: ```python3 defense.py```
-
-### Experiment Hyperparameters
-
-Recommended default hyperparameters for CIFAR10 (using the provided CNN):
-- Batch size: 10
-- LR: 0.01
-- Number of epochs: 200
-- Momentum: 0.5
-- Scheduler step size: 50
-- Scheduler gamma: 0.5
-- Min_lr: 1e-10
-
-Recommended default hyperparameters for Fashion-MNIST (using the provided CNN):
-- Batch size: 4
-- LR: 0.001
-- Number of epochs: 200
-- Momentum: 0.9
-- Scheduler step size: 10
-- Scheduler gamma: 0.1
-- Min_lr: 1e-10
-
-## Citing
-
-If you use this code, please cite the paper:
-
-```
-@ARTICLE{2020arXiv200708432T,
-       author = {{Tolpegin}, Vale and {Truex}, Stacey and {Emre Gursoy}, Mehmet and
-         {Liu}, Ling},
-        title = "{Data Poisoning Attacks Against Federated Learning Systems}",
-      journal = {arXiv e-prints},
-     keywords = {Computer Science - Machine Learning, Computer Science - Cryptography and Security, Statistics - Machine Learning},
-         year = 2020,
-        month = jul,
-          eid = {arXiv:2007.08432},
-        pages = {arXiv:2007.08432},
-archivePrefix = {arXiv},
-       eprint = {2007.08432},
- primaryClass = {cs.LG},
-       adsurl = {https://ui.adsabs.harvard.edu/abs/2020arXiv200708432T},
-      adsnote = {Provided by the SAO/NASA Astrophysics Data System}
-}
-```
+For the complete original codebase and research, please refer to the [main repository](https://github.com/git-disl/DataPoisoning_FL).
